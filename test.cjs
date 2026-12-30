@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),N=require('./core.js');
+const rows=N.seed(),items=N.assess(rows),s=N.summarize(items);
+assert.equal(rows.length,36);assert.equal(s.records,36);assert.equal(s.ready,30);
+assert.equal(N.gaps(rows).length,1);assert.equal(s.screened,items.filter(x=>x.ready).reduce((a,x)=>a+Number(x.r.screened),0));
+assert.equal(N.parseCSV(N.toCSV(rows)).length,36);
+assert.equal(N.parseCSV(N.toCSV([{...rows[0],site:'a, "b"'}]))[0].site,'a, "b"');
+assert.throws(()=>N.parseCSV('foo,bar\n1,2'),/header/);
+assert.ok(N.assess([{...rows[0],referred:'9999'}])[0].problems.includes('Referrals exceed screenings'));
+assert.equal(N.assess([{...rows[0],verified:'no'}])[0].ready,false);
+assert.equal(N.assess([{...rows[0],screened:'600'}])[0].ready,false);
+assert.ok(N.assess([rows[0],{...rows[0],record_id:'XYZ'}]).every(x=>!x.ready));
+console.log(JSON.stringify({seedRows:rows.length,ready:s.ready,excluded:s.records-s.ready,screened:s.screened,referred:s.referred,followUps:s.followed_up,missing:N.gaps(rows).length,assertions:'passed'}));
