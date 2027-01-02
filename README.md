@@ -2,7 +2,7 @@
 
 A nutrition programme data-management portfolio prototype.
 
-**[Live demo](https://nutridata-lab.centeredmug64.chatgpt.site)**
+**[Live demo](https://nobuty.github.io/nutridata-lab/)**
 
 ## What it demonstrates
 
